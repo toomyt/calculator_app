@@ -11,10 +11,11 @@ class CalculatorApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Calculator',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
       ),
-      home: const CalculatorHomePage(title: 'Calculator App'),
+      home: const CalculatorHomePage(title: 'Calculator'),
     );
   }
 }
@@ -34,7 +35,7 @@ class _CalculatorHomePageState extends State<CalculatorHomePage> {
   bool waitingForSecondNumber = false;
   String expression = '';
 
-  void onNumberPressed(String digit){
+  void onNumberPressed(String digit) {
     setState(() {
       if (displayValue == '0') {
         displayValue = digit;
@@ -74,6 +75,7 @@ class _CalculatorHomePageState extends State<CalculatorHomePage> {
           case '÷':
             if (num2 == 0) {
               displayValue = 'Error';
+              expression = '';
               return;
             }
             result = num1 / num2;
@@ -106,108 +108,100 @@ class _CalculatorHomePageState extends State<CalculatorHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.grey[100],
       appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(widget.title),
+        backgroundColor: Colors.blue,
+        title: Text(
+          widget.title,
+          style: const TextStyle(color: Colors.white),
+        ),
+        centerTitle: true,
       ),
-      body: Center(
+      body: Padding(
+        padding: const EdgeInsets.all(16),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(expression, style: const TextStyle(fontSize: 18, color: Colors.grey)),
-            Text(displayValue, style: const TextStyle(fontSize: 32)),
+            Container(
+              width: double.infinity,
+              height: 140,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: Colors.blue.shade100),
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    expression,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      color: Colors.grey,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    displayValue,
+                    style: const TextStyle(
+                      fontSize: 48,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 20),
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                CalcButton(
-                  label: 'C', 
-                  onPressed: () => onClearPressed()
-                ),
-                CalcButton(
-                  label: '÷', 
-                  onPressed: () => onOperatorPressed('÷'),
-                )
+                CalcButton(label: 'C', onPressed: () => onClearPressed(), color: Colors.red),
+                CalcButton(label: '÷', onPressed: () => onOperatorPressed('÷'), color: Colors.blue),
               ],
             ),
+            const SizedBox(height: 12),
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                CalcButton(
-                  label: '7', 
-                  onPressed: () => onNumberPressed('7'),
-                ),
-                CalcButton(
-                  label: '8', 
-                  onPressed: () => onNumberPressed('8'),
-                ),
-                CalcButton(
-                  label: '9',
-                  onPressed: () => onNumberPressed('9'),
-                ),
-                CalcButton(
-                  label: '×',
-                  onPressed: () => onOperatorPressed('×'),
-                )
+                CalcButton(label: '7', onPressed: () => onNumberPressed('7'), color: Colors.blueGrey),
+                CalcButton(label: '8', onPressed: () => onNumberPressed('8'), color: Colors.blueGrey),
+                CalcButton(label: '9', onPressed: () => onNumberPressed('9'), color: Colors.blueGrey),
+                CalcButton(label: '×', onPressed: () => onOperatorPressed('×'), color: Colors.blue),
               ],
             ),
+            const SizedBox(height: 12),
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                CalcButton(
-                  label: '4', 
-                  onPressed: () => onNumberPressed('4'),
-                ),
-                CalcButton(
-                  label: '5', 
-                  onPressed: () => onNumberPressed('5'),
-                ),
-                CalcButton(
-                  label: '6', 
-                  onPressed: () => onNumberPressed('6'),
-                ),
-                CalcButton(
-                  label: '-', 
-                  onPressed:() => onOperatorPressed('-'),
-                )
+                CalcButton(label: '4', onPressed: () => onNumberPressed('4'), color: Colors.blueGrey),
+                CalcButton(label: '5', onPressed: () => onNumberPressed('5'), color: Colors.blueGrey),
+                CalcButton(label: '6', onPressed: () => onNumberPressed('6'), color: Colors.blueGrey),
+                CalcButton(label: '-', onPressed: () => onOperatorPressed('-'), color: Colors.blue),
               ],
             ),
+            const SizedBox(height: 12),
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                CalcButton(
-                  label: '1', 
-                  onPressed: () => onNumberPressed('1'),
-                ),
-                CalcButton(
-                  label: '2', 
-                  onPressed: () => onNumberPressed('2'),
-                ),
-                CalcButton(
-                  label: '3', 
-                  onPressed: () => onNumberPressed('3'),
-                ),
-                CalcButton(
-                  label: '+', 
-                  onPressed:() => onOperatorPressed('+'),
-                ),
+                CalcButton(label: '1', onPressed: () => onNumberPressed('1'), color: Colors.blueGrey),
+                CalcButton(label: '2', onPressed: () => onNumberPressed('2'), color: Colors.blueGrey),
+                CalcButton(label: '3', onPressed: () => onNumberPressed('3'), color: Colors.blueGrey),
+                CalcButton(label: '+', onPressed: () => onOperatorPressed('+'), color: Colors.blue),
               ],
             ),
+            const SizedBox(height: 12),
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                CalcButton(
-                  label: '0', 
-                  onPressed: () => onNumberPressed('0'),
-                ),
-                CalcButton (
-                  label: '=',
-                  onPressed: () => onEqualsPressed(), 
-                )
+                CalcButton(label: '0', onPressed: () => onNumberPressed('0'), color: Colors.blueGrey),
+                CalcButton(label: '=', onPressed: () => onEqualsPressed(), color: Colors.green),
               ],
-            )
+            ),
           ],
         ),
-      )
+      ),
     );
   }
 }
@@ -215,8 +209,14 @@ class _CalculatorHomePageState extends State<CalculatorHomePage> {
 class CalcButton extends StatefulWidget {
   final String label;
   final VoidCallback onPressed;
+  final Color color;
 
-  const CalcButton({super.key, required this.label, required this.onPressed});
+  const CalcButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    required this.color,
+  });
 
   @override
   State<CalcButton> createState() => _CalcButtonState();
@@ -233,11 +233,25 @@ class _CalcButtonState extends State<CalcButton> {
       onTapCancel: () => setState(() => _pressed = false),
       onTap: widget.onPressed,
       child: AnimatedScale(
-        scale: _pressed ? 0.85 : 1.0,
+        scale: _pressed ? 0.88 : 1.0,
         duration: const Duration(milliseconds: 100),
-        child: ElevatedButton(
-          onPressed: null,
-          child: Text(widget.label, style: const TextStyle(fontSize: 32)),
+        child: Container(
+          width: 72,
+          height: 72,
+          decoration: BoxDecoration(
+            color: _pressed ? widget.color.withOpacity(0.7) : widget.color,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Center(
+            child: Text(
+              widget.label,
+              style: const TextStyle(
+                fontSize: 26,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+          ),
         ),
       ),
     );
